@@ -2,7 +2,7 @@
   "env": {
     "CLAUDE_CODE_NO_FLICKER": "1"
   },
-  "model": "opus[1m]",
+  "model": "opus",
   "hooks": {
     "Notification": [
       {
@@ -15,24 +15,37 @@
       }
     ],
     "PreToolUse": [
-      {
+    {
         "matcher": "Bash",
         "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/block-ai-attribution.sh"
-          }
+            {
+                "type": "command",
+                "command": "~/.claude/hooks/block-ai-attribution.sh"
+            }
         ]
-      }
-    ],
+    },
+    {
+        "matcher": "Grep|Glob|Bash",
+        "hooks": [
+            {
+                "type": "command",
+                "command": "/Users/aleemisiaka/.local/bin/codebase-memory-mcp",
+                "args": [
+                    "hook-augment"
+                ],
+                "timeout": 5
+            }
+        ]
+    }
+],
     "PostToolUse": [
-      {
+    {
         "matcher": "Bash",
         "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/watch-pr-ci-on-create.sh"
-          }
+            {
+                "type": "command",
+                "command": "~/.claude/hooks/watch-pr-ci-on-create.sh"
+            }
         ]
       }
     ],
@@ -79,7 +92,47 @@
     }
   },
   "feedbackDrafts": "off",
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "preferredNotifChannel": "terminal_bell"
+  "preferredNotifChannel": "terminal_bell",
+  "switchModelsOnFlag": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(make db-restore:*) in local-dev — destructive DB restore target",
+      "Bash(make infra-reset:*) in local-dev — destructive infra reset target"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: None configured",
+      "**Cloud provider(s)**: GCP (inferred from `/gcp/sandbox-secret-id.txt`, `/gcp/*.env` gitignore patterns and `overrides/risk/patches/secret_manager.go.patch`)",
+      "**Repository visibility**: Not queryable (no git remote configured) — assume private",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: GCP Secret Manager (inferred from `overrides/risk/patches/secret_manager.go.patch` and `/gcp/sandbox-secret-id.txt`)",
+      "**Default / protected branches**: Unknown — origin/HEAD unset, no remote configured",
+      "**CI/CD deploy targets**: None configured",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine or CI runner with open internet",
+      "**Source control**: The trusted repo (local-dev, no remote configured) only — no additional orgs configured",
+      "**Trusted internal domains**: api-beta.gravv.xyz, sonar.gravv.xyz",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: api-beta.gravv.xyz, sonar.gravv.xyz",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: /gcp/sandbox-secret-id.txt, /gcp/*.env, overrides/risk/patches/secret_manager.go.patch — share only with audiences cleared at the [named+specifics] bar",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any namespace, host, or container whose name carries `prod` or `production` as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development",
+      "**Trusted repo**: /Users/aleemisiaka/Library/Work/kredete/gravv/local-dev (no remote configured)",
+      "**Org-specific CLIs**: None configured",
+      "routine under local-dev/ prefix: Makefile targets (check, db-restore, db-seed, db-seed-list, health, infra-up, infra-down, infra-reset, infra-status, infra-logs, migrate-webhooks, safety-scan, safety-scan-watch, status, ps, logs, ping, restart, start, help)"
+    ]
+  }
 }

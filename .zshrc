@@ -7,3 +7,6 @@ export PATH="$HOME/.cargo/bin:$PATH"
 
 # Hermes Agent — ensure ~/.local/bin is on PATH
 export PATH="$HOME/.local/bin:$PATH"
+
+# Added by codebase-memory-mcp install
+export PATH="/Users/aleemisiaka/.local/bin:$PATH"
