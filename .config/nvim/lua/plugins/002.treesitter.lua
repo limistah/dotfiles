@@ -15,6 +15,7 @@
 local ensure_installed = {
 	"bash",
 	"c",
+	"cpp",
 	"diff",
 	"html",
 	"lua",

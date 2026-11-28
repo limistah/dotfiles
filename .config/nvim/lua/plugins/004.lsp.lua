@@ -24,7 +24,15 @@ return {
 		end
 
 		local servers = {
-			clangd = {},
+			clangd = {
+				cmd = {
+					"clangd",
+					"--background-index", -- index the whole project for fast go-to/references
+					"--clang-tidy", -- clang-tidy warnings inline (uses .clang-tidy if present)
+					"--header-insertion=iwyu", -- add missing #includes on completion
+					"--completion-style=detailed",
+				},
+			},
 
 			ts_ls = {},
 

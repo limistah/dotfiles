@@ -55,6 +55,7 @@ return {
 				"prettier",
 				"prettierd",
 				"stylua",
+				"clang-format",
 				"goimports",
 				"shfmt",
 				"eslint_d",

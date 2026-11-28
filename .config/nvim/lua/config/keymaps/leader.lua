@@ -86,6 +86,16 @@ wk.add({
 		desc = "Lint Buffer",
 	},
 
+	{
+		"<leader>ch",
+		function()
+			if not pcall(vim.cmd, "LspClangdSwitchSourceHeader") then
+				vim.notify("Header/source switch needs clangd attached (C/C++ file)", vim.log.levels.WARN)
+			end
+		end,
+		desc = "Switch Header/Source (C/C++)",
+	},
+
 	-- =========================================================================
 	-- FIND
 	-- =========================================================================

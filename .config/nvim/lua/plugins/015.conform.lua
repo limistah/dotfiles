@@ -14,17 +14,25 @@ return {
 		opts = {
 			notify_on_error = false,
 			format_on_save = function(bufnr)
-				-- Disable "format_on_save lsp_fallback" for languages that don't
-				-- have a well standardized coding style. You can add additional
-				-- languages here or re-enable it for the disabled ones.
-				local disable_filetypes = { c = true, cpp = true }
-				return {
-					timeout_ms = 500,
-					lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
-				}
+				-- C/C++ have no single standard style, so only format them on save
+				-- when the project has a .clang-format file. <leader>cf still
+				-- formats on demand either way.
+				local ft = vim.bo[bufnr].filetype
+				if ft == "c" or ft == "cpp" then
+					local style = vim.fs.find({ ".clang-format", "_clang-format" }, {
+						upward = true,
+						path = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)),
+					})[1]
+					if not style then
+						return nil
+					end
+				end
+				return { timeout_ms = 500, lsp_fallback = true }
 			end,
 			formatters_by_ft = {
 				lua = { "stylua" },
+				c = { "clang-format" },
+				cpp = { "clang-format" },
 				-- Conform can also run multiple formatters sequentially
 				--
 				-- You can use 'stop_after_first' to run the first available formatter from the list
