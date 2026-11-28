@@ -12,22 +12,28 @@
     "build": {
       "model": "github-copilot/claude-sonnet-4.5"
     }
- },
- "provider": {
-   "google": {
-     "options": {
-       "websearch_cited": {
-         "model": "gemini-2.5-flash"
-       }
-     }
-   }
- },
-"plugin": [
-  "superpowers@git+https://github.com/obra/superpowers.git",
-  "opencode-wakatime",
-  "opencode-websearch-cited"
- ],
-  "mcp": {
-    "codebase-memory-mcp": {"command":["/Users/aleemisiaka/.local/bin/codebase-memory-mcp"],"type":"local"}
-  }
+  },
+  "provider": {
+    "litellm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LiteLLM (local)",
+      "options": {
+        "baseURL": "http://localhost:4000/v1",
+        "apiKey": "{env:LITELLM_API_KEY}"
+      },
+      "models": {
+        "kimi-linear": {
+          "name": "Kimi-Linear 48B (local)"
+        }
+      }
+    },
+    "google": {
+      "options": {
+        "websearch_cited": {
+          "model": "gemini-2.5-flash"
+        }
+      }
+    }
+  },
+  "plugin": ["opencode-wakatime", "opencode-websearch-cited"]
 }

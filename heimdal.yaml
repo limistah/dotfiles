@@ -1,6 +1,6 @@
 heimdal:
-  version: '1'
-  repo: git@github.com/limistah/dotfiles.git
+  version: "1"
+  repo: git@github.com:limistah/dotfiles.git
 profiles:
   work:
     extends: null
@@ -8,95 +8,96 @@ profiles:
     packages:
       common: []
       homebrew:
-      - neovim
-      - tmux
-      - sesh
-      - fd
-      - tree-sitter-cli
-      - fzf
-      - ripgrep
-      - tree
-      - zoxide
-      - lazygit
-      - gh
-      - stow
-      - bash
-      - yazi
-      - go
-      - rust
-      - zig
-      - python@3.14
-      - llvm
-      - luarocks
-      - cmake
-      - pkgconf
-      - protobuf
-      - golangci-lint
-      - btop
-      - wget
-      - yamlfmt
-      - grpcurl
-      - mas
-      - ast-grep
-      - sesh
-      - rainfrog
-      - zsh-completions
-      - jq
-      - sevenzip
-      - supabase/tap/supabase
-      - hugo
-      - gnupg
-      - gpgme
-      - tailscale
-      - ffmpeg
-      - ffmpeg-full
-      - imagemagick-full
-      - poppler
-      - resvg
-      - 1broseidon/tap/ketch
-      - herdr
-      - node
+        - neovim
+        - tmux
+        - sesh
+        - fd
+        - tree-sitter-cli
+        - fzf
+        - ripgrep
+        - tree
+        - zoxide
+        - lazygit
+        - gh
+        - stow
+        - bash
+        - yazi
+        - go
+        - rust
+        - zig
+        - python@3.14
+        - llvm
+        - luarocks
+        - cmake
+        - pkgconf
+        - protobuf
+        - golangci-lint
+        - btop
+        - wget
+        - yamlfmt
+        - grpcurl
+        - mas
+        - ast-grep
+        - rainfrog
+        - zsh-completions
+        - jq
+        - sevenzip
+        - supabase/tap/supabase
+        - hugo
+        - gnupg
+        - gpgme
+        - tailscale
+        - ffmpeg
+        - ffmpeg-full
+        - imagemagick-full
+        - poppler
+        - resvg
+        - 1broseidon/tap/ketch
+        - herdr
+        - node
+        - git-delta
+        - git
       homebrew_casks:
-      - ghostty
-      - google-chrome
-      - firefox
-      - tailscale-app
-      - ngrok
-      - orbstack
-      - handy
-      - claude-code
-      - codex
-      - claude
-      - font-meslo-lg-nerd-font
-      - font-symbols-only-nerd-font
-      - spotify
-      - 1password
-      - dbeaver-community
-      - docker-desktop
-      - postico
-      - redis-insight
-      - tableplus
-      - beekeeper-studio
-      - typora
-      - postman
-      - yaak
-      - visual-studio-code
-      - zed
+        - ghostty
+        - google-chrome
+        - firefox
+        - tailscale-app
+        - ngrok
+        - orbstack
+        - handy
+        - claude-code
+        - codex
+        - claude
+        - font-meslo-lg-nerd-font
+        - font-symbols-only-nerd-font
+        - spotify
+        - 1password
+        - dbeaver-community
+        - docker-desktop
+        - postico
+        - redis-insight
+        - tableplus
+        - beekeeper-studio
+        - typora
+        - postman
+        - yaak
+        - visual-studio-code
+        - zed
       apt: []
       dnf: []
       pacman: []
       apk: []
       mas:
-      - id: 1569813296
-        name: 1Password for Safari
-      - id: 1401495844
-        name: Netler
-      - id: 1507139439
-        name: One Markdown
-      - id: 1596283165
-        name: rcmd
-      - id: 803453959
-        name: Slack
+        - id: 1569813296
+          name: 1Password for Safari
+        - id: 1401495844
+          name: Netler
+        - id: 1507139439
+          name: One Markdown
+        - id: 1596283165
+          name: rcmd
+        - id: 803453959
+          name: Slack
     toolchains:
       npm: []
       cargo: []
@@ -108,60 +109,65 @@ profiles:
       post_apply: []
       pre_sync: []
       post_sync: []
-    templates: []
+    templates:
+      - src: .gitconfig.tmpl
+        dest: ~/.gitconfig
+        vars:
+          name: "Aleem Isiaka"
+          editor: "nvim"
     ignore: []
   personal:
     extends: work
     dotfiles: []
     packages:
       homebrew_casks:
-      - chatgpt
-      - obsidian
-      - notion
+        - chatgpt
+        - obsidian
+        - notion
       mas:
-      - id: 682658836
-        name: GarageBand
-      - id: 1444383602
-        name: Goodnotes
-      - id: 966085870
-        name: TickTick
-      - id: 310633997
-        name: WhatsApp
+        - id: 682658836
+          name: GarageBand
+        - id: 1444383602
+          name: Goodnotes
+        - id: 966085870
+          name: TickTick
+        - id: 310633997
+          name: WhatsApp
 packages:
   common:
-  - zsh
+    - zsh
   homebrew: []
   homebrew_casks: []
   apt:
-  - firefox
-  - tailscale
-  - docker-ce
-  - docker-ce-cli
-  - containerd.io
-  - code
-  - dbeaver-ce
-  - 1password
-  - typora
-  - redis-insight
+    - firefox
+    - tailscale
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - code
+    - dbeaver-ce
+    - 1password
+    - typora
+    - redis-insight
   dnf:
-  - firefox
-  - tailscale
-  - docker-ce
-  - docker-ce-cli
-  - containerd.io
-  - code
-  - dbeaver-ce
-  - 1password
+    - firefox
+    - tailscale
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - code
+    - dbeaver-ce
+    - 1password
   pacman:
-  - firefox
-  - tailscale
-  - docker
-  - code
-  - obsidian
+    - firefox
+    - tailscale
+    - docker
+    - code
+    - obsidian
   apk:
-  - firefox
-  - tailscale
-  - docker
+    - firefox
+    - tailscale
+    - docker
   mas: []
 toolchains:
   npm: []
@@ -170,30 +176,31 @@ toolchains:
   gem: []
   pip: []
 ignore:
-- .git
-- .gitignore
-- heimdal.yaml
-- .stowrc
-- '*.md'
-- LICENSE
-- .DS_Store
-- .config/yarn/global/node_modules
+  - .git
+  - .gitignore
+  - heimdal.yaml
+  - .stowrc
+  - .gitconfig.tmpl
+  - "*.md"
+  - LICENSE
+  - .DS_Store
+  - .config/yarn/global/node_modules
 history: null
 hooks:
   pre_apply:
-  - command: 'brew list --cask google-chrome >/dev/null 2>&1 || brew install --cask --adopt google-chrome'
-    description: Adopt a manually installed Chrome into Homebrew
-    os: [macos]
-    fail_on_error: false
+    - command: "brew list --cask google-chrome >/dev/null 2>&1 || brew install --cask --adopt google-chrome"
+      description: Adopt a manually installed Chrome into Homebrew
+      os: [macos]
+      fail_on_error: false
   post_apply:
-  - command: '[ -x "$HOME/.local/bin/uv" ] && [ -f "$HOME/.local/bin/env" ] || curl -LsSf https://astral.sh/uv/install.sh | sh'
-    description: Install uv (also creates ~/.local/bin/env, sourced by .zshrc)
-    os: []
-    fail_on_error: false
-  - command: if command -v nvim >/dev/null 2>&1; then nvim --headless "+Lazy! restore" +qa && nvim --headless "+Lazy! load mason-tool-installer.nvim" "+MasonToolsInstallSync" +qa; fi
-    description: Install Neovim plugins at lazy-lock.json versions, then Mason LSPs/formatters
-    os: []
-    fail_on_error: false
+    - command: '[ -x "$HOME/.local/bin/uv" ] && [ -f "$HOME/.local/bin/env" ] || curl -LsSf https://astral.sh/uv/install.sh | sh'
+      description: Install uv (also creates ~/.local/bin/env, sourced by .zshrc)
+      os: []
+      fail_on_error: false
+    - command: if command -v nvim >/dev/null 2>&1; then nvim --headless "+Lazy! restore" +qa && nvim --headless "+Lazy! load mason-tool-installer.nvim" "+MasonToolsInstallSync" +qa; fi
+      description: Install Neovim plugins at lazy-lock.json versions, then Mason LSPs/formatters
+      os: []
+      fail_on_error: false
   pre_sync: []
   post_sync: []
 defaults: null
