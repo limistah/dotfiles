@@ -15,3 +15,15 @@
 
 [merge]
     conflictStyle = zdiff3
+
+[credential "https://github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://gist.github.com"]
+    helper =
+    helper = !/opt/homebrew/bin/gh auth git-credential
+
+# Local to each machine and never tracked; Git ignores it when the file is missing.
+[includeIf "gitdir:~/Library/Work/kredete/"]
+    path = ~/.gitconfig-kredete

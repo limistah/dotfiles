@@ -1,6 +1,7 @@
 {
   "env": {
-    "CLAUDE_CODE_NO_FLICKER": "1"
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
   "model": "opus",
   "hooks": {
@@ -15,37 +16,37 @@
       }
     ],
     "PreToolUse": [
-    {
+      {
         "matcher": "Bash",
         "hooks": [
-            {
-                "type": "command",
-                "command": "~/.claude/hooks/block-ai-attribution.sh"
-            }
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/block-ai-attribution.sh"
+          }
         ]
-    },
-    {
+      },
+      {
         "matcher": "Grep|Glob|Bash",
         "hooks": [
-            {
-                "type": "command",
-                "command": "/Users/aleemisiaka/.local/bin/codebase-memory-mcp",
-                "args": [
-                    "hook-augment"
-                ],
-                "timeout": 5
-            }
+          {
+            "type": "command",
+            "command": "/Users/aleemisiaka/.local/bin/codebase-memory-mcp",
+            "args": [
+              "hook-augment"
+            ],
+            "timeout": 5
+          }
         ]
-    }
-],
+      }
+    ],
     "PostToolUse": [
-    {
+      {
         "matcher": "Bash",
         "hooks": [
-            {
-                "type": "command",
-                "command": "~/.claude/hooks/watch-pr-ci-on-create.sh"
-            }
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/watch-pr-ci-on-create.sh"
+          }
         ]
       }
     ],
@@ -134,5 +135,11 @@
       "**Org-specific CLIs**: None configured",
       "routine under local-dev/ prefix: Makefile targets (check, db-restore, db-seed, db-seed-list, health, infra-up, infra-down, infra-reset, infra-status, infra-logs, migrate-webhooks, safety-scan, safety-scan-watch, status, ps, logs, ping, restart, start, help)"
     ]
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "codebase-memory": "off"
   }
 }
