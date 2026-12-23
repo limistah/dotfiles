@@ -5,7 +5,7 @@ agent-cost-collection on
 agent-usage-collection on
 agent-usage-collection-antigravity on
 agent-usage-collection-claude on
-agent-usage-collection-codex on
+agent-usage-collection-codex off
 agent-usage-collection-coding-plans on
 agent-usage-collection-grok on
 agent-usage-collection-kimi on

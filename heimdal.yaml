@@ -53,7 +53,6 @@ profiles:
         - poppler
         - resvg
         - 1broseidon/tap/ketch
-        - herdr
         - mosh
         - rjyo/moshi/moshi-hook
         - node
@@ -68,7 +67,6 @@ profiles:
         - orbstack
         - handy
         - claude-code
-        - codex
         - claude
         - font-meslo-lg-nerd-font
         - font-symbols-only-nerd-font
