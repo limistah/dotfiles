@@ -54,6 +54,8 @@ profiles:
         - resvg
         - 1broseidon/tap/ketch
         - herdr
+        - mosh
+        - rjyo/moshi/moshi-hook
         - node
         - git-delta
         - git
@@ -192,6 +194,10 @@ hooks:
       description: Adopt a manually installed Chrome into Homebrew
       os: [macos]
       fail_on_error: false
+    - command: "brew tap rjyo/moshi && brew trust rjyo/moshi"
+      description: "Moshi: tap and trust its Homebrew tap (moshi-hook, the companion daemon)"
+      os: [macos]
+      fail_on_error: false
   post_apply:
     - command: '[ -x "$HOME/.local/bin/uv" ] && [ -f "$HOME/.local/bin/env" ] || curl -LsSf https://astral.sh/uv/install.sh | sh'
       description: Install uv (also creates ~/.local/bin/env, sourced by .zshrc)
@@ -200,6 +206,26 @@ hooks:
     - command: if command -v nvim >/dev/null 2>&1; then nvim --headless "+Lazy! restore" +qa && nvim --headless "+Lazy! load mason-tool-installer.nvim" "+MasonToolsInstallSync" +qa; fi
       description: Install Neovim plugins at lazy-lock.json versions, then Mason LSPs/formatters
       os: []
+      fail_on_error: false
+    - command: '[ -d /Applications/Moshi.app ] || [ "$(uname -m)" != arm64 ] || (t=$(mktemp -d) && curl -fsSL -o "$t/m.dmg" https://cdn.getmoshi.app/desktop-go/moshi-go-arm64.dmg && spctl -a -t open --context context:primary-signature "$t/m.dmg" && hdiutil attach -readonly -nobrowse -mountpoint "$t/mnt" "$t/m.dmg" >/dev/null && spctl -a -t exec "$t/mnt/Moshi.app" && codesign -dv "$t/mnt/Moshi.app" 2>&1 | grep -q "TeamIdentifier=FL442366Y7" && ditto "$t/mnt/Moshi.app" /Applications/Moshi.app; hdiutil detach "$t/mnt" >/dev/null 2>&1; rm -rf "$t")'
+      description: "Moshi Desktop: install the notarized app (Apple Silicon), only when Apple accepts it and it is signed by Moshi Tech Limited (FL442366Y7)"
+      os: [macos]
+      fail_on_error: false
+    - command: brew services list | grep -q '^moshi-hook .*started' || brew services start rjyo/moshi/moshi-hook
+      description: "Moshi: run the moshi-hook daemon (agent inbox, approvals, Chat View, browser preview gateway)"
+      os: [macos]
+      fail_on_error: false
+    - command: 'f="$HOME/.config/moshi/moshi-hook.settings"; [ -f "$f" ] && command -v moshi-hook >/dev/null && grep -v "^#" "$f" | while read -r k v; do [ -n "$k" ] && moshi-hook set "$k" "$v" >/dev/null; done; true'
+      description: "Moshi: apply the moshi-hook settings kept in .config/moshi/moshi-hook.settings (names and values only, nothing secret)"
+      os: [macos]
+      fail_on_error: false
+    - command: 'if moshi-hook status 2>/dev/null | grep -q "^status: *paired"; then moshi-hook install; moshi-hook e2ee status 2>/dev/null | grep -q "e2ee: on" || moshi-hook e2ee enable; else echo "Moshi: pair this host from the phone: run moshi-hook host setup (QR) and scan it in Moshi, then heimdal apply again"; fi'
+      description: "Moshi: once this host is paired with the phone (a manual step), install the agent hooks and turn on end-to-end encryption"
+      os: [macos]
+      fail_on_error: false
+    - command: 'nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 || echo "Moshi: turn on System Settings → General → Sharing → Remote Login (your user only), and sign in to the Tailscale app"'
+      description: "Moshi: the phone reaches this Mac over SSH (Remote Login) through Tailscale"
+      os: [macos]
       fail_on_error: false
   pre_sync: []
   post_sync: []

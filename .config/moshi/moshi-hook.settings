@@ -1,0 +1,34 @@
+# moshi-hook settings, applied on each device by heimdal (moshi-hook set <name> <value>).
+# Public repo: names and on/off values only. Pairing secrets and the E2EE key stay on each device.
+# Edit a value here and run heimdal apply, or moshi-hook set <name> <value> on the device.
+agent-cost-collection on
+agent-usage-collection on
+agent-usage-collection-antigravity on
+agent-usage-collection-claude on
+agent-usage-collection-codex on
+agent-usage-collection-coding-plans on
+agent-usage-collection-grok on
+agent-usage-collection-kimi on
+allow-other-users off
+always-on-discovery on
+git-background-fetch off
+host-metrics on
+inline-visuals on
+mata on
+mata-mac-windows on
+mute-push off
+suppress-chief-subagent-push on
+suppress-nested-agent-push off
+suppress-push-while-unlocked off
+suppress-push-without-mux on
+scan-ports all
+tmux-sockets none
+rex-server default
+files-exclude default
+files-roots none
+allowed-hosts none
+allowed-origins none
+auto-update auto
+osewa-port 7322
+transcript-cache 16
+proxy env
