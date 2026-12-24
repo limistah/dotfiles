@@ -27,6 +27,7 @@ local ensure_installed = {
 	"vimdoc",
 	"yaml",
 	"python",
+	"blood",
 	"javascript",
 	"go",
 }
@@ -36,6 +37,21 @@ return {
 	branch = "main",
 	build = ":TSUpdate",
 	lazy = false, -- main branch explicitly does not support lazy-loading
+	init = function()
+		-- Blood isn't in nvim-treesitter's registry yet; register its parser
+		-- (and its queries) before the parser list is read.
+		vim.api.nvim_create_autocmd("User", {
+			pattern = "TSUpdate",
+			callback = function()
+				require("nvim-treesitter.parsers").blood = {
+					install_info = {
+						url = "https://github.com/anomalyco/tree-sitter-blood",
+						queries = "queries",
+					},
+				}
+			end,
+		})
+	end,
 	-- textobjects: structural text objects (functions, classes, params) that
 	-- pair with native operators, e.g. `daf` (delete a function), `cif`
 	-- (change inside function), `]f`/`[f` to jump between function starts.

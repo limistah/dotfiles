@@ -36,6 +36,18 @@ return {
 
 			ts_ls = {},
 
+			-- Blood: not in nvim-lspconfig yet, so the whole config lives here.
+			-- Falls back to the installer's default location when ~/.blood/bin
+			-- isn't on PATH (e.g. nvim started outside a login shell).
+			blood = {
+				cmd = {
+					vim.fn.exepath("blood") ~= "" and "blood" or vim.fn.expand("~/.blood/bin/blood"),
+					"lsp",
+				},
+				filetypes = { "blood" },
+				root_markers = { "package.blood", ".git" },
+			},
+
 			astro = {},
 
 			bashls = {},

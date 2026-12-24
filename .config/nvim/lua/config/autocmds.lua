@@ -18,6 +18,15 @@ vim.api.nvim_create_autocmd("FileType", {
 	end,
 })
 
+-- Blood: .blood files, with // line comments for `gc`
+vim.filetype.add({ extension = { blood = "blood" } })
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "blood",
+	callback = function()
+		vim.bo.commentstring = "// %s"
+	end,
+})
+
 -- Trim trailing white spaces on save
 vim.api.nvim_create_autocmd("BufWritePre", {
 	pattern = "*",
