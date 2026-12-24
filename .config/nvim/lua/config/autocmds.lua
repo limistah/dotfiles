@@ -72,3 +72,20 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 	end,
 })
 
+
+-- Show startup time once Neovim has finished starting. lazy.nvim fires
+-- LazyVimStarted after UIEnter, when its startup stats are final.
+vim.api.nvim_create_autocmd("User", {
+	group = augroup("startup_time"),
+	pattern = "LazyVimStarted",
+	once = true,
+	callback = function()
+		local stats = require("lazy").stats()
+		local ms = math.floor(stats.startuptime * 100 + 0.5) / 100
+		vim.notify(
+			string.format("⚡ Neovim loaded %d/%d plugins in %.2f ms", stats.loaded, stats.count, ms),
+			vim.log.levels.INFO,
+			{ title = "Startup" }
+		)
+	end,
+})
