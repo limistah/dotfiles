@@ -7,13 +7,14 @@
 heimdal.state.lock
 .config/rainfrog_config.toml
 .heimdal
-.config/yarn/global/node_modules
 
 # macOS metadata
 .DS_Store
 
 # Credentials: never commit
 .config/github-copilot/auth.db*
+# Written by Copilot clients; not config
+.config/github-copilot/versions.json
 
 # Nushell: generated init scripts and shell history (per machine)
 .config/nushell/autoload/

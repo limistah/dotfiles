@@ -193,7 +193,6 @@ ignore:
   - "*.md"
   - LICENSE
   - .DS_Store
-  - .config/yarn/global/node_modules
 history: null
 hooks:
   pre_apply:
