@@ -58,6 +58,7 @@ profiles:
         - node
         - git-delta
         - git
+        - julia
       homebrew_casks:
         - ghostty
         - google-chrome
@@ -83,6 +84,10 @@ profiles:
         - yaak
         - visual-studio-code
         - zed
+        # Java (JDK): installs into /Library/Java/JavaVirtualMachines, so the
+        # system java/javac (and Mason) find it without a manual symlink.
+        - temurin
+        - maccy
       apt: []
       dnf: []
       pacman: []
