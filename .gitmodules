@@ -7,6 +7,3 @@
 [submodule ".config/tmux/plugins/tpm"]
 	path = .config/tmux/plugins/tpm
 	url = https://github.com/tmux-plugins/tpm
-[submodule ".config/yazi/flavors/gruvbox-dark.yazi"]
-	path = .config/yazi/flavors/gruvbox-dark.yazi
-	url = git@github.com:bennyyip/gruvbox-dark.yazi.git

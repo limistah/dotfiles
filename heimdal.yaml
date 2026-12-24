@@ -21,7 +21,6 @@ profiles:
         - gh
         - stow
         - bash
-        - yazi
         - go
         - rust
         - zig
