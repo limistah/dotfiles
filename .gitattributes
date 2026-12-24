@@ -1,0 +1,3 @@
+# Machine paths are stored as @HOME@ in git and expanded on checkout.
+# The filter is defined in .gitconfig.tmpl (rendered to ~/.gitconfig by heimdal).
+.claude/settings.json filter=homepath

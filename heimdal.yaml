@@ -181,6 +181,7 @@ ignore:
   - heimdal.yaml
   - .stowrc
   - .gitconfig.tmpl
+  - .gitattributes
   - "*.md"
   - LICENSE
   - .DS_Store
@@ -197,6 +198,10 @@ hooks:
       os: [macos]
       fail_on_error: false
   post_apply:
+    - command: 'f=.claude/settings.json; d="$HOME/.dotfiles"; git -C "$d" config filter.homepath.clean >/dev/null && grep -q "@HOME@" "$d/$f" 2>/dev/null && rm "$d/$f" && git -C "$d" checkout -- "$f"; true'
+      description: "Claude settings: once ~/.gitconfig has the homepath filter, re-check out settings.json so @HOME@ becomes this machine's home (only while it still holds the placeholder)"
+      os: []
+      fail_on_error: false
     - command: '[ -x "$HOME/.local/bin/uv" ] && [ -f "$HOME/.local/bin/env" ] || curl -LsSf https://astral.sh/uv/install.sh | sh'
       description: Install uv (also creates ~/.local/bin/env, sourced by .zshrc)
       os: []

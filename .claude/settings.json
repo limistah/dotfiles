@@ -2,7 +2,7 @@
   "env": {
     "CLAUDE_CODE_NO_FLICKER": "1",
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
-    "CLAUDE_CODE_PLUGIN_DIRS": "/Users/aleemisiaka/.claude/moshi-plugin"
+    "CLAUDE_CODE_PLUGIN_DIRS": "@HOME@/.claude/moshi-plugin"
   },
   "permissions": {
     "defaultMode": "auto"
@@ -47,7 +47,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "/Users/aleemisiaka/.local/bin/codebase-memory-mcp",
+            "command": "@HOME@/.local/bin/codebase-memory-mcp",
             "args": [
               "hook-augment"
             ],
@@ -241,7 +241,7 @@
       "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment",
       "### User-specific",
       "**Primary use of Claude Code**: software development",
-      "**Trusted repo**: /Users/aleemisiaka/Library/Work/kredete/gravv/local-dev (no remote configured)",
+      "**Trusted repo**: @HOME@/Library/Work/kredete/gravv/local-dev (no remote configured)",
       "**Org-specific CLIs**: None configured",
       "routine under local-dev/ prefix: Makefile targets (check, db-restore, db-seed, db-seed-list, health, infra-up, infra-down, infra-reset, infra-status, infra-logs, migrate-webhooks, safety-scan, safety-scan-watch, status, ps, logs, ping, restart, start, help)"
     ]

@@ -16,6 +16,12 @@
 [merge]
     conflictStyle = zdiff3
 
+# Used by the dotfiles repo (.gitattributes): commit this machine's home path as
+# @HOME@ and write it back out on checkout, so per-user paths never conflict.
+[filter "homepath"]
+    clean = sed -e s,$HOME,@HOME@,g
+    smudge = sed -e s,@HOME@,$HOME,g
+
 [credential "https://github.com"]
     helper =
     helper = !/opt/homebrew/bin/gh auth git-credential
@@ -24,6 +30,7 @@
     helper =
     helper = !/opt/homebrew/bin/gh auth git-credential
 
-# Local to each machine and never tracked; Git ignores it when the file is missing.
-[includeIf "gitdir:~/Library/Work/kredete/"]
-    path = ~/.gitconfig-kredete
+# Work identity for every repo under ~/Library/Work/ (whichever company that is).
+# ~/.gitconfig-work is local to each machine and never tracked; Git ignores it when the file is missing.
+[includeIf "gitdir/i:~/Library/Work/"]
+    path = ~/.gitconfig-work

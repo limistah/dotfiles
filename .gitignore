@@ -15,5 +15,8 @@ heimdal.state.lock
 # Credentials: never commit
 .config/github-copilot/auth.db*
 
+# gh login state: per machine (tokens live in the Keychain)
+.config/gh/hosts.yml
+
 # Files saved here by the Claude desktop app, not part of the dotfiles
 .config/nvim/Claude outputs/
