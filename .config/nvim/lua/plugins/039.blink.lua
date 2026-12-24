@@ -13,6 +13,8 @@ return {
 		{
 			"L3MON4D3/LuaSnip",
 			lazy = true,
+			-- jsregexp enables LSP snippet variable/placeholder transformations.
+			build = "make install_jsregexp",
 			dependencies = { "rafamadriz/friendly-snippets" },
 		},
 	},
