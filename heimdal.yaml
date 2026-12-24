@@ -59,6 +59,8 @@ profiles:
         - git-delta
         - git
         - julia
+        - nushell
+        - scc
       homebrew_casks:
         - ghostty
         - google-chrome
@@ -105,7 +107,9 @@ profiles:
           name: Slack
     toolchains:
       npm: []
-      cargo: []
+      cargo:
+        # Per-function complexity metrics (cyclomatic, cognitive, Halstead, MI)
+        - rust-code-analysis-cli
       go: []
       gem: []
       pip: []
@@ -210,6 +214,14 @@ hooks:
     - command: '[ -x "$HOME/.local/bin/uv" ] && [ -f "$HOME/.local/bin/env" ] || curl -LsSf https://astral.sh/uv/install.sh | sh'
       description: Install uv (also creates ~/.local/bin/env, sourced by .zshrc)
       os: []
+      fail_on_error: false
+    - command: '[ -x "$HOME/.blood/bin/blood" ] || (t=$(mktemp -d) && curl -fsSL -o "$t/install.sh" https://github.com/anomalyco/blood/raw/HEAD/tools/install/install.sh && sh "$t/install.sh"; rm -rf "$t")'
+      description: "Blood: install the toolchain to ~/.blood (official installer; verifies SHA-256 of the release). Later updates: blood update"
+      os: [macos, linux]
+      fail_on_error: false
+    - command: 'l="$HOME/Library/Application Support/nushell"; [ -e "$l" ] || [ -L "$l" ] || ln -s "$HOME/.config/nushell" "$l"'
+      description: "Nushell: on macOS it reads ~/Library/Application Support/nushell, so point that at ~/.config/nushell"
+      os: [macos]
       fail_on_error: false
     - command: if command -v nvim >/dev/null 2>&1; then nvim --headless "+Lazy! restore" +qa && nvim --headless "+Lazy! load mason-tool-installer.nvim" "+MasonToolsInstallSync" +qa; fi
       description: Install Neovim plugins at lazy-lock.json versions, then Mason LSPs/formatters

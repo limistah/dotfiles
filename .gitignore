@@ -15,6 +15,10 @@ heimdal.state.lock
 # Credentials: never commit
 .config/github-copilot/auth.db*
 
+# Nushell: generated init scripts and shell history (per machine)
+.config/nushell/autoload/
+.config/nushell/history.*
+
 # gh login state: per machine (tokens live in the Keychain)
 .config/gh/hosts.yml
 

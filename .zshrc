@@ -10,3 +10,6 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Added by codebase-memory-mcp install
 export PATH="/Users/aleemisiaka/.local/bin:$PATH"
+
+# Blood toolchain (installed to ~/.blood by the heimdal post_apply hook)
+export PATH="$HOME/.blood/bin:$PATH"
