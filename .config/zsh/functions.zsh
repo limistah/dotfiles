@@ -4,42 +4,30 @@ function gacp() {
     git push
 }
 
-# start work here - creates a tmuxifier session using the directory name if none exists
-# uses default.session.sh template for kredete projects, session.sh for others
+# start work here: open (or switch to) a Rex session named after the directory,
+# with Editor (nvim), Opencode AI and CLI tabs. Usage: swh [dir]
 function swh() {
-    local dir="$(pwd -P)"
+    local dir="$(builtin cd "${1:-.}" && pwd -P)" || return
     local session="${dir##*/}"
-    local layout="$HOME/.tmuxifier/layouts/${session}.session.sh"
-    local template
+    local cli_tab="CLI"
+    [[ "$dir" == *"/Work/kredete"* ]] && cli_tab="Service CLI"
 
-    if [[ "$dir" == *"/Work/kredete"* ]]; then
-        template="$HOME/.config/tmuxifier/kredete.session.sh"
-    else
-        template="$HOME/.config/tmuxifier/default.session.sh"
+    if ! command -v rex >/dev/null 2>&1; then
+        echo "swh: rex not found" >&2
+        return 1
     fi
 
-    # Create layout if it doesn't exist
-    if [[ ! -f "$layout" ]]; then
-        sed "s|__DIR__|$dir|g" "$template" | sed "s|__SESSION_NAME__|$session|g" > "$layout"
+    local id
+    id=$(rex ls --json | jq -r --arg l "$session" \
+        'first(.sessions[] | select(.label == $l) | .session_id) // empty')
+
+    if [[ -z "$id" ]]; then
+        id=$(rex new "$session" -c "$dir" --window Editor --json -- nvim "$dir" |
+            jq -er '.session_id') || return
+        rex window new -s "$id" "Opencode AI" -c "$dir" --focus=false -- opencode >/dev/null
+        rex window new -s "$id" "$cli_tab" -c "$dir" --focus=false >/dev/null
     fi
 
-    # Load and start the session
-    tmuxifier load-session "$session"
+    rex do session.select session_id="$id" >/dev/null 2>&1 ||
+        echo "swh: session '$session' is ready; pick it with cmd+k"
 }
-
-function sesh-sessions() {
-  {
-    exec </dev/tty
-    exec <&1
-    local session
-    session=$(sesh list -t -c | fzf --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
-    zle reset-prompt > /dev/null 2>&1 || true
-    [[ -z "$session" ]] && return
-    sesh connect $session
-  }
-}
-
-zle     -N             sesh-sessions
-bindkey -M emacs '\es' sesh-sessions
-bindkey -M vicmd '\es' sesh-sessions
-bindkey -M viins '\es' sesh-sessions

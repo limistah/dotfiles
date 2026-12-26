@@ -21,30 +21,9 @@ alias edblog='tmx_work $HOME/Library/Work/portfolio/limsitah.dev'
 alias clr='clear'
 alias ex='exit'
 
-alias krd='tmx_work $HOME/Library/Work/kredete'
+alias krd='swh $HOME/Library/Work/kredete'
 
 # command related aliases
 alias lg='lazygit'
-
-### tmux related aliases
-alias tmx='tmuxifier'
-# Lists all tmuxifier commands
-alias tmxc='tmuxifier commands'
-# Lists all active tmux sessions
-alias tmxls='tmuxifier ls'
-# Loads a tmux session
-alias tmxs='tmuxifier s'
-# loads a new tmuxifier window
-alias tmxw='tmuxifier w'
-# creates a new tmuxifier session
-alias tmxns='tmuxifier ns'
-# create a new tmux session
-alias tmxes='tmuxifier es'
-# creates a new tmuxifier window
-alias tmxlw='tmuxifier lw'
-# edit a tmuxifier window
-alias tmxew='tmuxifier ew'
-
-alias tmxed="tmxlw  nvim"
 
 alias cd="z"

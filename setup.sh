@@ -49,24 +49,9 @@ if [ ! -d "$ZSH" ]; then
     source "$ZSH/oh-my-zsh.sh"
 fi
 
-# install tmux if not installed and setup tmuxifier
-if ! command -v tmux >/dev/null 2>&1; then
-    echo "tmux not found. Installing..."
-    if [ -x "$(command -v apt-get)" ]; then
-        sudo apt-get update && sudo apt-get install -y tmux
-    elif [ -x "$(command -v brew)" ]; then
-        brew install zoxide
-        brew install tmux
-    elif [ -x "$(command -v dnf)" ]; then
-        sudo dnf install -y tmux
-    elif [ -x "$(command -v pacman)" ]; then
-        sudo pacman -Sy --noconfirm tmux
-    else
-        echo "Could not detect package manager. Please install 'tmux' manually."
-        exit 1
-    fi
-    git clone https://github.com/jimeh/tmuxifier.git $HOME/.tmuxifier
-    git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
+# install zoxide (cd is aliased to z) if not installed
+if ! command -v zoxide >/dev/null 2>&1 && [ -x "$(command -v brew)" ]; then
+    brew install zoxide
 fi
 
 curl -fsSL https://opencode.ai/install | bash
