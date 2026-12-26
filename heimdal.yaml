@@ -9,8 +9,6 @@ profiles:
       common: []
       homebrew:
         - neovim
-        - tmux
-        - sesh
         - fd
         - tree-sitter-cli
         - fzf

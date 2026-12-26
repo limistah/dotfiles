@@ -8,7 +8,7 @@ This is a personal dotfiles repository using GNU Stow for management. It contain
 - Neovim (Lua)
 - Shell environments (Zsh, Bash)
 - Window managers (Yabai, SketchyBar)
-- Terminal multiplexers (Tmux)
+- Terminal multiplexer (Rex: `.config/rex/init.lua`)
 - Development tools
 
 ## Build/Test Commands
@@ -21,7 +21,6 @@ stow . --adopt
 # Install specific package
 stow nvim
 stow zsh
-stow tmux
 
 # Remove package
 stow -D nvim
@@ -41,14 +40,10 @@ stow -D nvim
 ```bash
 # Test shell scripts with shellcheck
 shellcheck .config/sketchybar/plugins/*.sh
-shellcheck .config/tmuxifier/**/*.sh
 
 # Format shell scripts with shfmt
 shfmt -w .config/sketchybar/plugins/
-shfmt -w .config/tmuxifier/
 
-# Run specific test
-./.config/tmux/plugins/tpm/tests/test_plugin_installation.sh
 ```
 
 #### Neovim Configuration
@@ -132,7 +127,7 @@ vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", {
 │   ├── init.lua   # Main entry point
 │   └── .lua/      # Lua modules
 ├── zsh/           # Zsh configuration
-├── tmux/          # Tmux configuration
+├── rex/           # Rex key bindings (init.lua)
 ├── sketchybar/    # SketchyBar configuration
 └── yabai/         # Yabai configuration
 ```
