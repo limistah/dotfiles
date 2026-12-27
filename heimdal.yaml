@@ -17,7 +17,6 @@ profiles:
         - zoxide
         - lazygit
         - gh
-        - stow
         - bash
         - go
         - rust
@@ -58,6 +57,7 @@ profiles:
         - julia
         - nushell
         - scc
+        - opencode
       homebrew_casks:
         - ghostty
         - google-chrome
@@ -185,7 +185,6 @@ ignore:
   - .git
   - .gitignore
   - heimdal.yaml
-  - .stowrc
   - .gitconfig.tmpl
   - .gitattributes
   - hooks

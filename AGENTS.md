@@ -4,7 +4,7 @@ This repository contains personal dotfiles and configuration files. Follow these
 
 ## Repository Overview
 
-This is a personal dotfiles repository using GNU Stow for management. It contains configurations for:
+This is a personal dotfiles repository managed with heimdal (`heimdal.yaml`). It contains configurations for:
 - Neovim (Lua)
 - Shell environments (Zsh, Bash)
 - Window managers (Yabai, SketchyBar)
@@ -13,24 +13,26 @@ This is a personal dotfiles repository using GNU Stow for management. It contain
 
 ## Build/Test Commands
 
-### Stow Management
+### heimdal
+Dotfiles are linked and packages installed by heimdal, from `heimdal.yaml`.
 ```bash
-# Install all dotfiles
-stow . --adopt
+# Link dotfiles and install packages for the active profile
+heimdal apply
 
-# Install specific package
-stow nvim
-stow zsh
+# Preview without changing anything
+heimdal apply --dry-run
 
-# Remove package
-stow -D nvim
+# Only link dotfiles, or only install packages
+heimdal apply --dotfiles-only
+heimdal apply --packages-only
+
+# Check heimdal.yaml
+heimdal validate
 ```
 
-### Setup
-```bash
-# Full setup with dependency installation
-./setup.sh
-```
+`hooks/pre_apply.sh` and `hooks/post_apply.sh` run before and after
+`heimdal apply`. Top-level files heimdal should not link into `~` go in the
+`ignore:` list in `heimdal.yaml`.
 
 ### Testing
 
@@ -162,8 +164,9 @@ vim.keymap.set("n", "<leader>ff", "<cmd>Telescope find_files<cr>", {
 
 ## Common Patterns
 
-### Stow Package Structure
-Each package should be self-contained with its own directory structure matching `$HOME`.
+### Repository Layout
+The repository mirrors `$HOME`: a file at `.config/foo/bar` here is linked to
+`~/.config/foo/bar` by `heimdal apply`.
 
 ### Configuration Loading
 Use modular approach:
@@ -185,14 +188,15 @@ fi
 1. Make changes to config files
 2. Test changes in isolated environment
 3. Run relevant linting/formatting tools
-4. Use `stow` to test changes in home directory
+4. Preview with `heimdal apply --dry-run`, then run `heimdal apply`
 5. Commit with descriptive messages
 
 ## Troubleshooting
 
-### Stow Issues
-- Use `stow -n` for dry-run to check conflicts
-- Use `stow --adopt` to adopt existing files
+### heimdal Issues
+- Use `heimdal apply --dry-run` to preview links and packages
+- Use `heimdal status` to see the active profile and local changes
+- Use `heimdal apply --backup` to back up existing files instead of failing
 
 ### Neovim Issues
 - Check Lazy status with `<leader>l`
