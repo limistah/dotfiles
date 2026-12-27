@@ -82,7 +82,7 @@ install_moshi_app() {
     spctl -a -t open --context context:primary-signature "$t/m.dmg" &&
     hdiutil attach -readonly -nobrowse -mountpoint "$t/mnt" "$t/m.dmg" >/dev/null &&
     spctl -a -t exec "$t/mnt/Moshi.app" &&
-    codesign -dv "$t/mnt/Moshi.app" 2>&1 | grep -q "TeamIdentifier=FL442366Y7" &&
+    codesign --verify --deep --strict --verbose=2 "$t/mnt/Moshi.app" &&
     ditto "$t/mnt/Moshi.app" /Applications/Moshi.app
   rc=$?
   hdiutil detach "$t/mnt" >/dev/null 2>&1
